@@ -6,7 +6,7 @@ from app.auth.identity import AuthUserId, Email, EmailAllowList, Unauthenticated
 from app.chat.log import MemoryChatLog
 from app.config import Settings
 from app.domain import CopilotResponse, Refusal
-from app.limits import SlidingWindow, client_address
+from app.limits import DistinctCap, SlidingWindow, client_address
 from fastapi.testclient import TestClient
 
 
@@ -56,6 +56,13 @@ def _access_client(**overrides: object) -> tuple[TestClient, MemoryLedger]:
     )
     app = create_app(_settings(**overrides), gate=gate)
     return TestClient(app), ledger
+
+
+def test_distinct_cap_admits_a_repeat_key_without_another_slot() -> None:
+    cap = DistinctCap(1)
+    assert cap.reserve("a@example.com")
+    assert cap.reserve("a@example.com")
+    assert not cap.reserve("b@example.com")
 
 
 def test_window_forgets_hits_after_the_interval() -> None:

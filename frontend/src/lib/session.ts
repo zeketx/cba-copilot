@@ -47,14 +47,6 @@ export function clearAccessToken(): void {
   sessionStorage.removeItem(TOKEN_KEY);
 }
 
-export function authorizationHeader(): { Authorization: string } | null {
-  const token = getAccessToken();
-  if (token === null) {
-    return null;
-  }
-  return { Authorization: `Bearer ${token}` };
-}
-
 export function rememberedSignInEmail(): string {
   return sessionStorage.getItem(EMAIL_KEY) ?? "";
 }
