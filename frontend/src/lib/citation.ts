@@ -17,11 +17,6 @@ export function readPlacement(data: unknown): FilingPlacement {
   return { kind: "miss" };
 }
 
-export function sourceChipLabel(article: number | null, pageOrSection: string): string {
-  const articleLabel = article === null ? "CBA" : `Art. ${article}`;
-  return [articleLabel, pageOrSection].filter((part) => part !== "").join(" · ");
-}
-
 const ROMAN: [number, string][] = [
   [40, "XL"],
   [10, "X"],

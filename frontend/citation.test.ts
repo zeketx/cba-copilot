@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { compactCitationLabel, sectionCode } from "./src/lib/citation.ts";
+import { compactCitationLabel, readPlacement, sectionCode } from "./src/lib/citation.ts";
 
 test("sectionCode keeps the number and the nested subsection", () => {
   assert.equal(sectionCode("2. Salary Cap Exceptions / (f)(1)(i) Room Mid-Level"), "2(f)(1)(i)");
@@ -21,4 +21,18 @@ test("compactCitationLabel reads like Art. VII §2(f) p.195", () => {
     "Exhibit A §3 p.592",
   );
   assert.equal(compactCitationLabel({ articleNumber: 29, section: "Preamble", pageStart: null }), "Art. XXIX");
+});
+
+test("readPlacement accepts a span or element and misses anything else", () => {
+  assert.deepEqual(
+    readPlacement({ kind: "span", start_id: "cite-start-a", end_id: "cite-end-a" }),
+    { kind: "span", startId: "cite-start-a", endId: "cite-end-a" },
+  );
+  assert.deepEqual(readPlacement({ kind: "element", element_id: "heading-1" }), {
+    kind: "element",
+    elementId: "heading-1",
+  });
+  assert.deepEqual(readPlacement({ kind: "span", start_id: 1, end_id: "cite-end-a" }), { kind: "miss" });
+  assert.deepEqual(readPlacement(null), { kind: "miss" });
+  assert.deepEqual(readPlacement("span"), { kind: "miss" });
 });

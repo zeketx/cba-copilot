@@ -11,7 +11,7 @@ from app.auth.identity import (
     VerifiedIdentity,
 )
 from app.config import Settings
-from app.corpus import printed_page_to_pdf_page
+from app.corpus import printed_page_to_pdf_page, source_url_for_printed_page
 from app.definitions import load_definitions
 from evals.runner import main as run_eval
 from evals.runner import run_suite
@@ -50,6 +50,7 @@ def test_definitions_draft_has_verified_citations() -> None:
 def test_printed_page_offset_matches_the_july_2023_file() -> None:
     assert printed_page_to_pdf_page(1) == 25
     assert printed_page_to_pdf_page(190) == 214
+    assert source_url_for_printed_page(190).endswith("#page=214")
 
 
 def test_mode_line_check() -> None:
