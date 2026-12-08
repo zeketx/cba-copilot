@@ -43,7 +43,7 @@ body:has(.cba-landing) {
   inset-inline-start: auto;
 }
 
-/* Secondary pill button contrast >= 1.5:1 against #ecebe7 */
+/* Secondary pill button contrast >= 1.5:1 against #fbe9dc */
 .cba-landing .btn--secondary {
   border: 1px solid color-mix(in oklab, var(--ink) 42%, transparent);
 }
@@ -53,7 +53,7 @@ body:has(.cba-landing) {
   font-size: clamp(46px, 5.2vw, 76px);
   line-height: 0.97;
   letter-spacing: -0.024em;
-  color: #161b08;
+  color: #2b0f06;
 }
 
 .cba-landing h1 em,
@@ -130,13 +130,13 @@ body:has(.cba-landing) {
 /* Hero product window — crisp floating card with subtle torn-paper left edge accent */
 .cba-win {
   background: #ffffff;
-  color: #1a210c;
+  color: #2b0f06;
   border-radius: 12px;
   overflow: hidden;
   font: 400 13.5px/1.45 var(--font-text);
   box-shadow:
-    0 0 0 1px rgb(20 23 14 / 0.1),
-    0 28px 64px -26px rgb(20 23 14 / 0.42);
+    0 0 0 1px rgb(62 22 8 / 0.1),
+    0 28px 64px -26px rgb(62 22 8 / 0.42);
   text-align: left;
 }
 
@@ -148,7 +148,7 @@ body:has(.cba-landing) {
   padding: 0 14px;
   border-bottom: 1px solid rgb(0 0 0 / 0.07);
   font-size: 12.5px;
-  color: #5a6537;
+  color: #6e4536;
 }
 
 .cba-win__dots {
@@ -160,7 +160,7 @@ body:has(.cba-landing) {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #d7dacd;
+  background: #e8c9b6;
   display: block;
 }
 
@@ -177,13 +177,13 @@ body:has(.cba-landing) {
   align-content: start;
   gap: 3px;
   font-size: 12.5px;
-  color: #5a6537;
-  background: #fafaf7;
+  color: #6e4536;
+  background: #fbe9dc;
 }
 
 .cba-win__side-label {
   font-size: 11.5px;
-  color: #5a6537;
+  color: #6e4536;
   padding: 6px 8px 2px;
 }
 
@@ -194,8 +194,8 @@ body:has(.cba-landing) {
 }
 
 .cba-win__side-item.is-on {
-  background: rgb(56 69 15 / 0.08);
-  color: #1a210c;
+  background: rgb(168 67 31 / 0.08);
+  color: #2b0f06;
   font-weight: 500;
 }
 
@@ -209,8 +209,8 @@ body:has(.cba-landing) {
 
 .cba-win__q {
   justify-self: end;
-  background: #f1f0ea;
-  color: #1a210c;
+  background: #f6e0d0;
+  color: #2b0f06;
   padding: 8px 12px;
   border-radius: 10px;
   font-size: 13px;
@@ -222,7 +222,7 @@ body:has(.cba-landing) {
   gap: 10px;
   font-size: 13px;
   line-height: 1.5;
-  color: #242c13;
+  color: #2b0f06;
   overflow-wrap: break-word;
 }
 
@@ -237,9 +237,9 @@ body:has(.cba-landing) {
   padding: 2px 8px;
   border-radius: 999px;
   font: 500 12px/1.3 var(--font-mono);
-  background: #edf1e4;
-  color: #2b360b;
-  border: 1px solid rgb(56 69 15 / 0.14);
+  background: #f6dccd;
+  color: #3e1608;
+  border: 1px solid rgb(168 67 31 / 0.14);
   vertical-align: baseline;
   white-space: nowrap;
 }
@@ -254,7 +254,7 @@ body:has(.cba-landing) {
 
 .cba-note {
   background: #ffffff;
-  color: #1a210c;
+  color: #2b0f06;
   border-radius: 12px;
   padding: 14px 16px;
   font: 400 13px/1.4 var(--font-text);
@@ -273,7 +273,7 @@ body:has(.cba-landing) {
 .cba-note__head h3 {
   margin: 0;
   font: 500 13.5px/1.3 var(--font-text);
-  color: #1a210c;
+  color: #2b0f06;
 }
 
 .cba-note__badge {
@@ -285,8 +285,8 @@ body:has(.cba-landing) {
   border-radius: 999px;
   font-size: 12px;
   font-weight: 500;
-  background: #e6f0de;
-  color: #264816;
+  background: #f6dccd;
+  color: #3e1608;
 }
 
 .cba-note__line {
@@ -295,7 +295,7 @@ body:has(.cba-landing) {
   gap: 9px;
   padding: 6px 0;
   border-top: 1px solid rgb(0 0 0 / 0.06);
-  color: #3f472b;
+  color: #6e4536;
 }
 
 .cba-note__line:first-of-type {
@@ -309,8 +309,8 @@ body:has(.cba-landing) {
   flex: none;
   display: grid;
   place-items: center;
-  background: #e6f0de;
-  color: #264816;
+  background: #f6dccd;
+  color: #3e1608;
   font-style: normal;
   font-size: 11px;
   font-weight: 600;
@@ -318,7 +318,7 @@ body:has(.cba-landing) {
 
 .cba-note__line b {
   font-weight: 500;
-  color: #1a210c;
+  color: #2b0f06;
 }
 
 /* Section 2: Full-width interactive workspace (app-frame) */
@@ -327,7 +327,7 @@ body:has(.cba-landing) {
   grid-template-columns: 240px minmax(0, 1fr) 380px;
   height: 456px;
   background: #ffffff;
-  color: #1a210c;
+  color: #2b0f06;
   border-radius: var(--r-lg);
   border: 1px solid var(--line);
   overflow: hidden;
@@ -337,7 +337,7 @@ body:has(.cba-landing) {
 .cba-app__rail {
   grid-column: 1;
   grid-row: 1;
-  background: #f7f6f2;
+  background: #fbe9dc;
   border-right: 1px solid rgb(0 0 0 / 0.08);
   padding: 16px 12px;
   display: grid;
@@ -348,7 +348,7 @@ body:has(.cba-landing) {
 .cba-app__rail-title {
   font-size: 13px;
   font-weight: 500;
-  color: #5a6537;
+  color: #6e4536;
   padding: 4px 10px 6px;
   margin: 0;
 }
@@ -363,13 +363,13 @@ body:has(.cba-landing) {
   border-bottom: 2px solid transparent;
   border-radius: 0;
   background: transparent;
-  color: #242c13;
+  color: #2b0f06;
   cursor: pointer;
   min-height: 44px;
 }
 
 .cba-app__thread:hover {
-  background: rgb(56 69 15 / 0.05);
+  background: rgb(168 67 31 / 0.05);
 }
 
 .cba-app__thread.is-active {
@@ -380,12 +380,12 @@ body:has(.cba-landing) {
 .cba-app__thread-name {
   font-size: 14px;
   font-weight: 500;
-  color: #1a210c;
+  color: #2b0f06;
 }
 
 .cba-app__thread-meta {
   font: 400 12px/1.3 var(--font-mono);
-  color: #5a6537;
+  color: #6e4536;
 }
 
 .cba-app__chat {
@@ -401,8 +401,8 @@ body:has(.cba-landing) {
 
 .cba-app__q {
   justify-self: end;
-  background: #f1f0ea;
-  color: #1a210c;
+  background: #f6e0d0;
+  color: #2b0f06;
   padding: 10px 14px;
   border-radius: 12px;
   font-size: 15px;
@@ -420,7 +420,7 @@ body:has(.cba-landing) {
   margin: 0;
   font-size: 15px;
   line-height: 1.55;
-  color: #202710;
+  color: #2b0f06;
 }
 
 .cba-app__cite-btn {
@@ -429,9 +429,9 @@ body:has(.cba-landing) {
   margin-left: 6px;
   padding: 2px 9px;
   border-radius: 999px;
-  border: 1px solid rgb(56 69 15 / 0.22);
-  background: #edf1e4;
-  color: #2b360b;
+  border: 1px solid rgb(168 67 31 / 0.22);
+  background: #f6dccd;
+  color: #3e1608;
   font: 500 12px/1.4 var(--font-mono);
   vertical-align: baseline;
 }
@@ -439,7 +439,7 @@ body:has(.cba-landing) {
 .cba-app__source {
   grid-column: 3;
   grid-row: 1;
-  background: #faf9f5;
+  background: #fbe9dc;
   border-left: 1px solid rgb(0 0 0 / 0.08);
   padding: 20px 22px;
   display: grid;
@@ -460,25 +460,25 @@ body:has(.cba-landing) {
   align-items: center;
   gap: 6px;
   font: 500 12.5px/1.3 var(--font-mono);
-  color: #38450f;
+  color: #a8431f;
 }
 
 .cba-app__source-pages {
   font: 400 12px/1.3 var(--font-mono);
-  color: #5a6537;
+  color: #6e4536;
 }
 
 .cba-app__source-sec {
   margin: 0;
   font-size: 15px;
   font-weight: 500;
-  color: #1a210c;
+  color: #2b0f06;
 }
 
 .cba-app__source-art {
   margin: 0;
   font-size: 13px;
-  color: #5a6537;
+  color: #6e4536;
 }
 
 .cba-app__source-body {
@@ -489,7 +489,7 @@ body:has(.cba-landing) {
   border: 1px solid rgb(0 0 0 / 0.08);
   font-size: 13.5px;
   line-height: 1.5;
-  color: #242c13;
+  color: #2b0f06;
 }
 
 /* Section 3: Checks panels */
@@ -499,7 +499,7 @@ body:has(.cba-landing) {
 
 .cba-trace {
   background: #ffffff;
-  color: #1a210c;
+  color: #2b0f06;
   border-radius: 12px;
   padding: 16px 18px;
   border: 1px solid rgb(0 0 0 / 0.08);
@@ -519,7 +519,7 @@ body:has(.cba-landing) {
 
 .cba-trace__title {
   font: 500 14px/1.3 var(--font-text);
-  color: #1a210c;
+  color: #2b0f06;
 }
 
 .cba-trace__row {
@@ -533,27 +533,27 @@ body:has(.cba-landing) {
 
 .cba-trace__step {
   font: 500 12px/1 var(--font-mono);
-  color: #38450f;
+  color: #a8431f;
 }
 
 .cba-trace__row b {
   display: block;
   font: 500 13.5px/1.3 var(--font-text);
-  color: #1a210c;
+  color: #2b0f06;
 }
 
 .cba-trace__row small {
   display: block;
   font-size: 12.5px;
-  color: #3f472b;
+  color: #6e4536;
 }
 
 .cba-trace__tag {
   font: 500 12px/1.2 var(--font-mono);
   padding: 3px 8px;
   border-radius: 999px;
-  background: #edf1e4;
-  color: #2b360b;
+  background: #f6dccd;
+  color: #3e1608;
 }
 
 #checks .cba-checks-foot {
@@ -564,7 +564,7 @@ body:has(.cba-landing) {
 #corpus {
   position: relative;
   overflow: hidden;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 420' fill='none'%3E%3Cg stroke='%2338450f' stroke-opacity='0.11' stroke-width='1'%3E%3Cpath d='M40 419H560'/%3E%3Cpath d='M84 419C84 185 274 20 508 20'/%3E%3Crect x='296' y='138' width='224' height='281'/%3E%3Ccircle cx='408' cy='138' r='68'/%3E%3Cpath d='M368 419C368 397 386 379 408 379C430 379 448 397 448 419'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 420' fill='none'%3E%3Cg stroke='%23a8431f' stroke-opacity='0.11' stroke-width='1'%3E%3Cpath d='M40 419H560'/%3E%3Cpath d='M84 419C84 185 274 20 508 20'/%3E%3Crect x='296' y='138' width='224' height='281'/%3E%3Ccircle cx='408' cy='138' r='68'/%3E%3Cpath d='M368 419C368 397 386 379 408 379C430 379 448 397 448 419'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right bottom;
   background-size: 520px auto;
@@ -599,15 +599,15 @@ body:has(.cba-landing) {
 }
 
 .cba-manifesto__strong {
-  color: #161b08;
+  color: #2b0f06;
 }
 
 .cba-manifesto__mid {
-  color: #343d19;
+  color: #6e4536;
 }
 
 .cba-manifesto__soft {
-  color: #464e2b;
+  color: #6e4536;
 }
 
 #corpus .cba-corpus-rows {
@@ -624,7 +624,7 @@ body:has(.cba-landing) {
   min-height: 0;
   align-self: start;
   background-color: var(--surface);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260' fill='none'%3E%3Cg stroke='%2338450f' stroke-opacity='0.14' stroke-width='1'%3E%3Ccircle cx='190' cy='185' r='118'/%3E%3Cpath d='M72 185H260'/%3E%3Cpath d='M190 67V260'/%3E%3Cpath d='M114 96C148 134 148 236 114 260'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 260' fill='none'%3E%3Cg stroke='%23a8431f' stroke-opacity='0.14' stroke-width='1'%3E%3Ccircle cx='190' cy='185' r='118'/%3E%3Cpath d='M72 185H260'/%3E%3Cpath d='M190 67V260'/%3E%3Cpath d='M114 96C148 134 148 236 114 260'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right bottom;
   background-size: 240px 240px;
@@ -861,7 +861,6 @@ body:has(.cba-landing) {
   --hero-field: #a8431f;
   --hero-ink: #3e1608;
   --hero-cream: #f7e6d0;
-  --hero-cream-mute: #f2c9ae;
   --hero-pad: clamp(20px, 4vw, 56px);
   --hero-sans: "Inter", system-ui, sans-serif;
 }
@@ -883,7 +882,7 @@ body:has(.cba-landing) {
 
 .cba-landing > .nav .nav__toggle {
   color: var(--hero-cream);
-  border-color: color-mix(in oklab, var(--hero-cream) 45%, transparent);
+  border: 1px solid color-mix(in oklab, var(--hero-cream) 40%, transparent);
 }
 
 .cba-landing :is(.nav .nav__cta, .hero--athlete .btn--primary) {
@@ -945,7 +944,8 @@ body:has(.cba-landing) {
 
 .cba-landing .hero--athlete h1 span {
   display: block;
-  color: var(--hero-cream-mute);
+  font-style: italic;
+  color: var(--hero-cream);
 }
 
 .cba-landing .hero--athlete .hero__lead {
@@ -977,14 +977,14 @@ body:has(.cba-landing) {
   left: 50%;
   bottom: 0;
   z-index: 1;
-  width: min(110%, 620px);
+  width: min(140%, 760px);
   height: 90%;
   transform: translate(-50%, 16%);
   fill: none;
   stroke: var(--hero-ink);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
-  opacity: 0.22;
+  opacity: 0.32;
   mix-blend-mode: multiply;
   pointer-events: none;
 }
@@ -1039,8 +1039,8 @@ body:has(.cba-landing) {
   /* Under the statue on the right half, clear of the copy column. */
   .hero-athlete__court {
     left: auto;
-    right: 4%;
-    width: 46%;
+    right: -2%;
+    width: 62%;
     transform: translateY(20%);
   }
 }
@@ -1068,4 +1068,26 @@ body:has(.cba-landing) {
   .cba-landing .nav__wordmark {
     display: inline;
   }
+}
+
+/* Lower sections: rust-tinted lit ground instead of sage. */
+body:has(.cba-landing),
+.cba-landing {
+  --ink: #2b0f06; /* foundation.css sets --ink on :root later in the bundle */
+  --ground-bg: #f4d9c7;
+  --ground-surface: #fbe9dc;
+  --ground-ink: #2b0f06;
+  --ground-muted: #6e4536;
+  --ground-accent: #a8431f;
+}
+
+.cba-landing .brand-column {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+
+.cba-landing .m-arrow__stem {
+  opacity: 1;
+  transform: none;
 }

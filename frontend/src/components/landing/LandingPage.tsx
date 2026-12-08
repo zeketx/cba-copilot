@@ -90,7 +90,9 @@ export function LandingPage({ onRequestAccess, onSignIn }: LandingPageProps) {
             Skip to content
           </a>
           <a className="nav__logo" href="#top" aria-label="CBA Copilot">
-            <span className="mark" data-mark="stack" aria-hidden="true" />
+            <svg className="brand-column" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M5 5h14M6 8h12M9 8v10M15 8v10M5 21h14M6 18h12" />
+            </svg>
             <span className="nav__wordmark">CBA Copilot</span>
           </a>
           <nav className="nav__links" aria-label="Main">
@@ -528,7 +530,9 @@ export function LandingPage({ onRequestAccess, onSignIn }: LandingPageProps) {
             <div className="grid">
               <div className="span-6 stack-4">
                 <a className="nav__logo" href="#top">
-                  <span className="mark" data-mark="stack" aria-hidden="true" />
+                  <svg className="brand-column" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M5 5h14M6 8h12M9 8v10M15 8v10M5 21h14M6 18h12" />
+                  </svg>
                   CBA Copilot
                 </a>
                 <p className="footer__lede">
