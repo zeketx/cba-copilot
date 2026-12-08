@@ -847,3 +847,225 @@ body:has(.cba-landing) {
     margin-left: auto;
   }
 }
+
+/* Athlete-ball hero (Designer spec, 2026-12-07): rust field, split copy/art, court-line layer. */
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin-wght.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.cba-landing {
+  --hero-field: #a8431f;
+  --hero-ink: #3e1608;
+  --hero-cream: #f7e6d0;
+  --hero-cream-mute: #f2c9ae;
+  --hero-pad: clamp(20px, 4vw, 56px);
+  --hero-sans: "Inter", system-ui, sans-serif;
+}
+
+/* Nav sits on the rust field with no hairline. */
+.cba-landing > .nav {
+  background: var(--hero-field);
+  color: var(--hero-cream);
+  border-bottom: 0;
+}
+
+.cba-landing > .nav :is(.nav__logo, .nav__link) {
+  color: var(--hero-cream);
+}
+
+.cba-landing > .nav .mark {
+  background: var(--hero-cream);
+}
+
+.cba-landing > .nav .nav__toggle {
+  color: var(--hero-cream);
+  border-color: color-mix(in oklab, var(--hero-cream) 45%, transparent);
+}
+
+.cba-landing :is(.nav .nav__cta, .hero--athlete .btn--primary) {
+  background: var(--hero-cream);
+  color: var(--hero-ink);
+  border-radius: 6px;
+  font-family: var(--hero-sans);
+  font-weight: 600;
+}
+
+.cba-landing :is(.nav .nav__cta, .hero--athlete .btn--primary):hover {
+  background: color-mix(in oklab, var(--hero-cream) 92%, var(--hero-ink));
+}
+
+.cba-landing .nav .nav__cta {
+  min-height: 40px;
+  font-size: 14px;
+}
+
+.cba-landing .hero--athlete .btn--primary {
+  min-height: 48px;
+  padding-inline: 22px;
+  font-size: 16px;
+}
+
+.cba-landing :is(.nav, .hero--athlete) :focus-visible {
+  outline: 2px solid var(--hero-cream);
+  outline-offset: 2px;
+}
+
+.cba-landing main > .hero--athlete {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 0;
+  padding: var(--nav) 0 0;
+  overflow: hidden;
+  background: var(--hero-field);
+  color: var(--hero-cream);
+}
+
+.hero-athlete__copy {
+  position: relative;
+  z-index: 2;
+  padding: 32px var(--hero-pad) 8px;
+}
+
+.cba-landing .hero--athlete h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(46px, 12vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: var(--hero-cream);
+  text-wrap: balance;
+}
+
+.cba-landing .hero--athlete h1 span {
+  display: block;
+  color: var(--hero-cream-mute);
+}
+
+.cba-landing .hero--athlete .hero__lead {
+  margin: 22px 0 28px;
+  max-width: 30em;
+  font-family: var(--hero-sans);
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--hero-cream);
+}
+
+.hero-athlete__stage {
+  position: relative;
+  margin-top: 8px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 6%);
+  mask-image: linear-gradient(to bottom, transparent, #000 6%);
+}
+
+.hero-athlete__art,
+.hero-athlete__art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Court lines over the opaque art, multiplied so they read as ink on the field. */
+.hero-athlete__court {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 1;
+  width: min(110%, 620px);
+  height: 90%;
+  transform: translate(-50%, 16%);
+  fill: none;
+  stroke: var(--hero-ink);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.hero-athlete__court * {
+  vector-effect: non-scaling-stroke;
+}
+
+@media (min-width: 900px) {
+  .cba-landing main > .hero--athlete {
+    min-height: min(860px, 100svh);
+  }
+
+  .hero-athlete__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 50%;
+    min-height: calc(min(860px, 100svh) - var(--nav));
+    padding: 0 var(--hero-pad);
+  }
+
+  .cba-landing .hero--athlete h1 {
+    font-size: clamp(60px, 6vw, 88px);
+  }
+
+  .cba-landing .hero--athlete .hero__lead {
+    margin: 28px 0 36px;
+    font-size: 20px;
+  }
+
+  .hero-athlete__stage {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    margin: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero-athlete__art,
+  .hero-athlete__art img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-athlete__art img {
+    object-fit: cover;
+    object-position: right bottom;
+  }
+
+  /* Under the statue on the right half, clear of the copy column. */
+  .hero-athlete__court {
+    left: auto;
+    right: 4%;
+    width: 46%;
+    transform: translateY(20%);
+  }
+}
+
+/* One primary CTA on screen under 720px: the hero's. */
+@media (max-width: 719px) {
+  .cba-landing .nav .nav__cta {
+    display: none;
+  }
+}
+
+.cba-landing > .nav.is-open .nav__links,
+.cba-landing > .nav.is-open .nav__actions {
+  background: var(--hero-field);
+  color: var(--hero-cream);
+}
+
+/* Keep the hero CTA at its natural width on phones (the kit stretches button rows). */
+@media (max-width: 639px) {
+  .hero--athlete .btn-row {
+    align-items: flex-start;
+    width: auto;
+  }
+
+  .cba-landing .nav__wordmark {
+    display: inline;
+  }
+}
