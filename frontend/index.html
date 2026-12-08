@@ -19,8 +19,9 @@
     />
     <meta property="og:image" content="/share.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/instrument-serif-latin-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#ecebe7" />
+    <meta name="theme-color" content="#a8431f" />
     <!-- <link rel="canonical" href="https://[domain]/"> -->
     <meta name="site-kind" content="software" />
     <meta name="page-type" content="software" />
@@ -47,6 +48,13 @@
         font-display: swap;
       }
       @font-face {
+        font-family: "Inter";
+        src: url("/fonts/inter-latin-wght.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
         font-family: "Instrument Sans";
         src: url("/fonts/instrument-sans-latin-wght.woff2") format("woff2");
         font-weight: 400 600;
@@ -61,22 +69,22 @@
         font-display: swap;
       }
       :root {
-        --p-bg: #ecebe7;
-        --p-surface: #e1dfd9;
-        --p-ink: #1e240d;
-        --p-muted: #515b31;
-        --p-accent: #38450f;
-        --p-accent-ink: #ecebe7;
-        --p-action: #38450f;
-        --p-action-ink: #ecebe7;
-        --p-inv-bg: #14170e;
-        --p-inv-surface: #1f2416;
-        --p-inv-ink: #ecebe7;
-        --p-inv-muted: #b7bca9;
-        --p-inv-accent: #ecebe7;
-        --p-inv-accent-ink: #14170e;
-        --p-inv-action: #ecebe7;
-        --p-inv-action-ink: #14170e;
+        --p-bg: #fbe9dc;
+        --p-surface: #f4d9c7;
+        --p-ink: #2b0f06;
+        --p-muted: #6e4536;
+        --p-accent: #a8431f;
+        --p-accent-ink: #fbe9dc;
+        --p-action: #3e1608;
+        --p-action-ink: #f7e6d0;
+        --p-inv-bg: #3e1608;
+        --p-inv-surface: #4a1d0e;
+        --p-inv-ink: #f7e6d0;
+        --p-inv-muted: #e3c3ae;
+        --p-inv-accent: #f7e6d0;
+        --p-inv-accent-ink: #3e1608;
+        --p-inv-action: #f7e6d0;
+        --p-inv-action-ink: #3e1608;
         --font-display: "Instrument Serif", Georgia, serif;
         --font-text: "Instrument Sans", system-ui, sans-serif;
         --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -85,7 +93,7 @@
         --display-tracking-xl: -0.022em;
         --ly-scale: 1.14;
       }
-      button.btn--primary { color: var(--p-action-ink, #ecebe7); }
+      button.btn--primary { color: var(--p-action-ink, #f7e6d0); }
     </style>
     <script type="module" src="/motion-enter.js"></script>
     <script src="/assets/backgrounds/backgrounds.js"></script>

@@ -34,8 +34,10 @@ test("logged-out visitors get the redesigned landing page", () => {
   );
   assert.match(page, /nav__wordmark/);
   assert.match(page, /Sign in with a magic link/);
-  assert.match(page, /cba-hero-bust-front/);
-  assert.match(page, /bust-thinking-cutout/);
+  assert.match(page, /hero--athlete/);
+  assert.match(page, /athlete-ball-wide/);
+  assert.match(page, /athlete-ball-tall/);
+  assert.match(page, /className="hero-athlete__court"[\s\S]*?aria-hidden="true"/);
 });
 
 test("Request access opens the request view and Sign in opens login", () => {
@@ -110,7 +112,8 @@ test("fonts are self-hosted for strict CSP and cutouts are optimized WebP with S
   }
 
   assert.equal(existsSync(path.join(assets, "bust-cutout.webp")), true);
-  assert.equal(existsSync(path.join(assets, "bust-thinking-cutout.webp")), true);
+  assert.equal(existsSync(path.join(assets, "athlete-ball-wide.webp")), true);
+  assert.equal(existsSync(path.join(assets, "athlete-ball-tall.webp")), true);
   assert.equal(existsSync(path.join(assets, "hand-cutout.webp")), false);
   assert.equal(existsSync(path.join(assets, "sandal-cutout.webp")), false);
 
@@ -123,7 +126,7 @@ test("fonts are self-hosted for strict CSP and cutouts are optimized WebP with S
   assert.match(sources, /bust-thinking-cutout/);
 
   const css = readFileSync(path.join(src, "components/landing/landing.css"), "utf8");
-  assert.match(css, /cba-hero-bust-front/);
+  assert.match(css, /hero-athlete__court/);
   assert.doesNotMatch(css, /#c44d2d/i);
   assert.doesNotMatch(css, /cba-hero-emblem|cba-court-lines|cba-hero-bust-peek|cba-cutout-hand/);
 });

@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
 import bustCutout from "@/assets/landing/bust-cutout.webp";
-import bustThinkingCutout from "@/assets/landing/bust-thinking-cutout.webp";
+import athleteBallTall from "@/assets/landing/athlete-ball-tall.webp";
+import athleteBallWide from "@/assets/landing/athlete-ball-wide.webp";
 import corpus from "../../../../data/corpus.json";
 import { REQUEST_ACCESS_HREF, SIGN_IN_HREF } from "./access";
 import { CBA_THREAD_EXAMPLES } from "./cba-examples";
@@ -89,7 +90,9 @@ export function LandingPage({ onRequestAccess, onSignIn }: LandingPageProps) {
             Skip to content
           </a>
           <a className="nav__logo" href="#top" aria-label="CBA Copilot">
-            <span className="mark" data-mark="stack" aria-hidden="true" />
+            <svg className="brand-column" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d="M5 5h14M6 8h12M9 8v10M15 8v10M5 21h14M6 18h12" />
+            </svg>
             <span className="nav__wordmark">CBA Copilot</span>
           </a>
           <nav className="nav__links" aria-label="Main">
@@ -119,7 +122,7 @@ export function LandingPage({ onRequestAccess, onSignIn }: LandingPageProps) {
               Sign in
             </a>
             <a
-              className="btn btn--primary"
+              className="btn btn--primary nav__cta"
               href={REQUEST_ACCESS_HREF}
               onClick={handleRequestAccess}
             >
@@ -140,127 +143,57 @@ export function LandingPage({ onRequestAccess, onSignIn }: LandingPageProps) {
       </header>
 
       <main id="top">
-        <section className="hero hero--collage" data-enter aria-labelledby="hero-h">
-          <div className="wrap">
-            <div className="hero-text grid hero__grid">
-              <div className="hero__text span-5">
-                <h1 id="hero-h">
-                  2023 NBA CBA research for <em>front offices</em>
-                </h1>
-                <p className="hero__lead">
-                  Ask plain-language questions across all 676 pages of the 2023 NBA-NBPA agreement.
-                  Every claim cites its article, section, and printed page.
-                </p>
-                <div className="btn-row">
-                  <a
-                    className="btn btn--primary"
-                    href={REQUEST_ACCESS_HREF}
-                    onClick={handleRequestAccess}
-                  >
-                    Request access
-                    {ARROW_ICON}
-                  </a>
-                  <a className="btn btn--secondary" href="#workspace">
-                    See the workspace
-                  </a>
-                </div>
-                <p className="hero__proof">
-                  Grounded in the{" "}
-                  <a href={corpus.pdf_url} target="_blank" rel="noopener noreferrer">
-                    official 2023 NBA-NBPA CBA
-                  </a>{" "}
-                  (676 pages).
-                </p>
-              </div>
-
-              <div
-                className="hero__art span-6 start-7"
-                data-fx="fluted-glass"
-                data-fx-seed="2023"
-                role="img"
-                aria-label="CBA Copilot answering a second-apron trade question with inline citations to Article VII, Section 2(e)(4), printed page 190, and a grounding verification card"
+        <section className="hero hero--athlete" aria-labelledby="hero-h">
+          <div className="hero-athlete__copy">
+            <h1 id="hero-h">
+              2023 NBA CBA research for <span>front offices</span>
+            </h1>
+            <p className="hero__lead">
+              Ask plain-language questions across all 676 pages of the 2023 NBA-NBPA agreement.
+              Every claim cites its article, section, and printed page.
+            </p>
+            <div className="btn-row">
+              <a
+                className="btn btn--primary"
+                data-testid="hero-request-access"
+                href={REQUEST_ACCESS_HREF}
+                onClick={handleRequestAccess}
               >
-                <div className="ly-piece ly-piece--main cba-win" aria-hidden="true">
-                  <div className="cba-win__bar">
-                    <span className="cba-win__dots">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                    <span>CBA Copilot · 2023 CBA</span>
-                  </div>
-                  <div className="cba-win__body">
-                    <div className="cba-win__side">
-                      <span className="cba-win__side-label">Threads</span>
-                      <span className="cba-win__side-item is-on">Second apron</span>
-                      <span className="cba-win__side-item">65-game rule</span>
-                      <span className="cba-win__side-item">Taxpayer MLE</span>
-                      <span className="cba-win__side-item">Bird rights</span>
-                      <span className="cba-win__side-label">Reference</span>
-                      <span className="cba-win__side-item">Glossary</span>
-                    </div>
-                    <div className="cba-win__main">
-                      <div className="cba-win__q">
-                        Can a second-apron team aggregate salaries or send cash in a trade?
-                      </div>
-                      <div className="cba-win__ans">
-                        <p>
-                          No. A team may not acquire a player using an Aggregated Standard Traded
-                          Player Exception if that trade puts Apron Team Salary over the Second
-                          Apron Level. <span className="cba-chip">Art. VII, § 2(e)(4) · p. 190</span>
-                        </p>
-                        <p>
-                          Cash payments and Section 8(e)(1) sign-and-trade acquisitions are barred
-                          under the same limit.{" "}
-                          <span className="cba-chip">Art. VII, § 2(e)(4) · p. 191</span>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <img
-                  className="cba-hero-bust-front"
-                  src={bustThinkingCutout}
-                  alt=""
-                  aria-hidden="true"
-                  width={520}
-                  height={694}
-                  decoding="async"
-                />
-
-                <div
-                  className="ly-piece ly-piece--note cba-note"
-                  aria-hidden="true"
-                  data-ly-steps="700"
-                >
-                  <div className="cba-note__head">
-                    <h3>Grounding check</h3>
-                    <span className="cba-note__badge" data-step="" data-step-at="4">
-                      Verified
-                    </span>
-                  </div>
-                  <div className="cba-note__line" data-step="">
-                    <i>✓</i>
-                    <span>
-                      <b>Art. VII, § 2(e)(4)</b> retrieved whole
-                    </span>
-                  </div>
-                  <div className="cba-note__line" data-step="">
-                    <i>✓</i>
-                    <span>
-                      Quote matched on <b>printed p. 190</b>
-                    </span>
-                  </div>
-                  <div className="cba-note__line" data-step="">
-                    <i>✓</i>
-                    <span>
-                      <b>0 uncited claims</b> dropped
-                    </span>
-                  </div>
-                </div>
-              </div>
+                Request access
+                {ARROW_ICON}
+              </a>
             </div>
+          </div>
+
+          <div className="hero-athlete__stage">
+            <picture className="hero-athlete__art">
+              <source
+                media="(min-width: 900px)"
+                srcSet={athleteBallWide}
+                width={1920}
+                height={1080}
+              />
+              <img
+                src={athleteBallTall}
+                width={1080}
+                height={1350}
+                alt="Classical marble statue of a young athlete holding a basketball up in one hand, drawn in cream and dark brown halftone dots on a flat burnt orange field."
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
+            <svg
+              className="hero-athlete__court"
+              viewBox="0 0 500 470"
+              preserveAspectRatio="xMidYMax meet"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M170 470V280h160v190" />
+              <circle cx="250" cy="280" r="60" />
+              <path d="M210 417.5A40 40 0 0 1 290 417.5" />
+              <path d="M30 470V328A237.5 237.5 0 0 1 470 328V470" />
+            </svg>
           </div>
         </section>
 
@@ -597,7 +530,9 @@ export function LandingPage({ onRequestAccess, onSignIn }: LandingPageProps) {
             <div className="grid">
               <div className="span-6 stack-4">
                 <a className="nav__logo" href="#top">
-                  <span className="mark" data-mark="stack" aria-hidden="true" />
+                  <svg className="brand-column" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                    <path d="M5 5h14M6 8h12M9 8v10M15 8v10M5 21h14M6 18h12" />
+                  </svg>
                   CBA Copilot
                 </a>
                 <p className="footer__lede">
