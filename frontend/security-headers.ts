@@ -31,7 +31,7 @@ export function contentSecurityPolicy(sources: HeaderSources): string {
     "script-src 'self'",
     "style-src 'self' 'unsafe-inline'",
     "style-src-attr 'unsafe-inline'",
-    "img-src 'self'",
+    "img-src 'self' data:",
     "font-src 'self'",
     `connect-src ${listed("'self'", supabase, api)}`,
     `frame-src ${listed("'self'", pdf)}`,
