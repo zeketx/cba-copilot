@@ -33,6 +33,7 @@ test("the policy allows the supabase, api, and pdf origins only", () => {
   assert.deepEqual(hosts(policy), new Set([SUPABASE, API, pdfOrigin()]));
   assert.equal(policy.includes("*"), false);
   assert.match(policy, /frame-ancestors 'none'/);
+  assert.match(policy, /img-src 'self' data:(;|$)/);
   assert.match(policy, /script-src 'self'/);
   assert.equal(policy.includes("/auth/v1"), false);
   assert.equal(policy.includes("/file.pdf"), false);
