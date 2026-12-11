@@ -1,5 +1,7 @@
 # CBA Copilot
 
+Live site: https://cba-copilot.up.railway.app/
+
 CBA Copilot answers questions about the 2023 NBA Collective Bargaining Agreement. Each claim points at an article, a section, and a page in the official PDF. If the retrieved passages do not support an answer, the app refuses.
 
 A wrong cap answer can change a trade. The validator drops any claim whose passage id is missing from the retrieved set. When retrieval is thin, or every claim is dropped, the response is a refusal rather than a guess.
